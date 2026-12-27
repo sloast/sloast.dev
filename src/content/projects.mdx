@@ -1,7 +1,19 @@
 import Project from "../components/Project.astro";
+import methods from "../assets/methods.png";
 import cubu_disk from "../assets/cubu_disk.png";
 import derail from "../assets/derail.png";
 import squares_shader from "../assets/squares_shader.png";
+
+<Project title="methods" href="https://github.com/sloast/methods" img={methods.src} wip>
+
+an app to help with learning [change ringing methods](https://en.wikipedia.org/wiki/Method_ringing).
+
+source code is on [github](https://github.com/sloast/methods).
+
+the android release is in progress. for other platforms there is a web version available at
+[app.methods.sloast.net](https://app.methods.sloast.net/).
+
+</Project>
 
 <Project title="cubu" href="https://sloast.github.io/cubu" img={cubu_disk.src}>
 
@@ -34,11 +46,5 @@ stored on rubik's cubes. also has an interactive cube solver.
 shader art is code that runs on your gpu to generate dynamic, interactive
 digital art. examples are the visuals above and right here. i've written a
 few on [shadertoy](https://www.shadertoy.com/).
-
-</Project>
-
-<Project title="methods" wip>
-
-an app to help with learning [change ringing methods](https://en.wikipedia.org/wiki/Method_ringing).
 
 </Project>
