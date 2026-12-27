@@ -1,44 +1,51 @@
 ---
-const { title, href, img, bgPosition = "center", wip=false } = Astro.props;
+const { title, href, img, bgPosition = "center", wip = false } = Astro.props;
 ---
 
-<section onclick={href ? `window.location.href = "${href}"` : ''}>
+<section onclick={href ? `window.location.href = "${href}"` : ""}>
     <div class="hrzntl">
-        {
-            img != null ? (
-                <aside
-                    class="img"
-                    style={{
-                        "background-image": `url("${img}")`,
-                        "background-position": bgPosition,
-                    }}
-                />
-            ) : (
-                <aside class="img"><p class="subtitle">// no image yet //</p></aside>
+        {img != null ? (
+            <aside
+                class="img"
+                style={{
+                    "background-image": `url("${img}")`,
+                    "background-position": bgPosition,
+                }}
+            />
+        ) : (
+            <>
+                <aside class="img">
+                    <p class="subtitle">// no image yet //</p>
+                </aside>
                 <style>
                     aside {
                         display: flex;
                         flex-direction: column;
                         justify-content: center;
-                        
+
                         text-align: center;
                         text-wrap: balance;
 
                         background-color: var(--bg-dark);
                     }
                 </style>
-            )
-        }
+            </>
+        )}
         <div class="content">
             <div class="title">
                 <h3>
-                    {href ? <a href={href}>{title}</a> : title} {wip ? <span class="wip">// WIP</span> : ''}
+                    {href ? <a href={href}>{title}</a> : title}{" "}
+                    {wip ? <span class="wip">// WIP</span> : ""}
                 </h3>
             </div>
-            <p class="p1"><slot /></p>
+            <div class="p1">
+                <slot />
+            </div>
         </div>
     </div>
-    <p class="p2"><slot /></p>
+    <div class="p2">
+        <slot />
+    </div>
 </section>
 
 <style>
@@ -79,6 +86,14 @@ const { title, href, img, bgPosition = "center", wip=false } = Astro.props;
         display: none;
         flex-grow: 1;
     }
+    .p1,
+    .p2 {
+        padding: 0.5rem 1rem;
+    }
+    .p1 :global(p + p),
+    .p2 :global(p + p) {
+        padding-top: 0.5rem;
+    }
 
     .img {
         flex-grow: 1;
@@ -110,10 +125,6 @@ const { title, href, img, bgPosition = "center", wip=false } = Astro.props;
 
     h3 > a:hover {
         color: black;
-    }
-
-    p {
-        padding: 0.5rem 1rem;
     }
 
     @media (width <= 600) {
