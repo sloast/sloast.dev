@@ -25,6 +25,10 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+    margin: 0;
+}
+
 a {
     color: #58aeff;
     text-decoration: inherit;

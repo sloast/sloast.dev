@@ -1,7 +1,9 @@
 ---
 import Header from "../components/Header.astro";
-import "../css/reset.css";
 import "../css/styles.css";
+
+const { title = "SLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOAST" } =
+	Astro.props;
 ---
 
 <!doctype html>
@@ -18,7 +20,7 @@ import "../css/styles.css";
 			rel="stylesheet"
 		/>
 		<meta name="generator" content={Astro.generator} />
-		<title>SLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOASTSLOAST</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		<Header />
